@@ -7,7 +7,6 @@ import time
 import logging
 import re
 from typing import List, Optional, Dict, Any, Union
-import markdown
 import concurrent.futures
 
 # Set up logging
