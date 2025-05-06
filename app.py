@@ -72,7 +72,7 @@ def generate_systematic_review(pdf_files, review_question, include_tables=True):
         Step-11:
         Please include references in the form of citation and also link to the reference papers.
         
-        Your response should be formatted in HTML but generate the content to look like a professional academic paper. Include proper section headers, abstracts, methodology sections, etc. Number all sections like an academic paper.
+        Your response should be formatted in HTML (```html ``` do not show these please) but generate the content to look like a professional academic paper. Include proper section headers, abstracts, methodology sections, etc. Number all sections like an academic paper.
         """
         
         # Extract text from each PDF
