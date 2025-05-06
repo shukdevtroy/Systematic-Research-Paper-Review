@@ -221,4 +221,4 @@ css = """
 
 # Launch the app
 if __name__ == "__main__":
-    demo.launch(css=css)
+    demo.launch(share=True)
