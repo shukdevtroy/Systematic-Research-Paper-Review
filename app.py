@@ -67,6 +67,9 @@ def generate_systematic_review(pdf_files, review_question, include_tables=True):
         
         Step 10: Concluding Statements
         The final step is to make concluding statements. This involves summarizing your findings and drawing conclusions based on your research. You should also provide recommendations for future research and implications for practice.
+        
+        Step-11:
+        Please include references in the form of citation and also link to the reference papers.
         """
         
         # Extract text from each PDF
