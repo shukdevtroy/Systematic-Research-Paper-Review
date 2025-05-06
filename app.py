@@ -37,7 +37,7 @@ def generate_systematic_review(pdf_files, review_question, include_tables=True):
         openai.api_key = api_key
         
         # Create the system message with systematic review guidelines
-        system_prompt = """
+        system_prompt = """You are an expert academic assistant. Create a systematic review in HTML format using <h2>, <h3>, <p>, <ul>, and <table> tags. The Systematic Review must be in great details. Structure it using these steps:
         Step 1: Identify a Research Field
         The first step in writing a systematic review paper is to identify a research field. This involves selecting a specific area of study that you are interested in and want to explore further.
         
