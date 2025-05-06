@@ -170,7 +170,7 @@ custom_css = """
 with gr.Blocks(css=custom_css) as demo:
     gr.Markdown("# Systematic Review Generator for Research Papers")
     
-    with gr.Accordion("How to Use This App", open=True):
+    with gr.Accordion("How to Use This App", open=False):
         gr.Markdown(""" 
         ### Getting Started:
         1. Enter your OpenAI API key in the field below and click "Set API Key"
