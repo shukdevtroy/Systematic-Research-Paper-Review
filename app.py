@@ -105,9 +105,9 @@ def generate_systematic_review(pdf_files, review_question, include_tables=True):
         response = openai.ChatCompletion.create(
             model="gpt-4.1",
             messages=messages,
-            temperature=1,
+            temperature=0.7,
             top_p=1,
-            max_tokens=2048
+            max_tokens=16384
         )
         
         # Format the response in HTML
