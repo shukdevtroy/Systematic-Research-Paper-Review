@@ -160,7 +160,8 @@ custom_css = """
         background: linear-gradient(135deg, #38a169 0%, #68d391 100%); /* Slightly darker green */
     }
     .gradio-container {
-        max-width: 1200px !important;
+        font-family: 'Arial', sans-serif;
+        background-color: #f0f4f8;
     }
 </style>
 """
