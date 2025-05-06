@@ -113,4 +113,4 @@ interface = gr.Interface(
     description="Generate a polished and structured systematic review from multiple uploaded research papers."
 )
 
-interface.launch(share=True)
+interface.launch()
