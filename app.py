@@ -2,7 +2,6 @@ import gradio as gr
 import openai
 import fitz  # PyMuPDF
 import os
-import tempfile
 
 # API Key input and status
 def set_api_key(api_key):
@@ -13,18 +12,14 @@ def set_api_key(api_key):
         return "API Key not set"
 
 # PDF text extraction function
-def extract_text_from_pdf(pdf_file):
+def extract_text_from_pdf(pdf_path):
     try:
-        with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp_file:
-            tmp_file.write(pdf_file.read())
-            tmp_file_path = tmp_file.name
-        doc = fitz.open(tmp_file_path)
+        doc = fitz.open(pdf_path)
         text = "\n".join([page.get_text("text") for page in doc])
         doc.close()
-        os.remove(tmp_file_path)
         return text
     except Exception as e:
-        return f"Error extracting text: {e}"
+        return f"Error extracting text from {os.path.basename(pdf_path)}: {e}"
 
 # Review generator function
 def generate_review(api_key, uploaded_files, review_question, include_tables):
@@ -35,10 +30,10 @@ def generate_review(api_key, uploaded_files, review_question, include_tables):
     if not review_question:
         return "Please enter a review question."
     
-    # File type validation: check if all uploaded files are PDFs
+    # File type validation (redundant but kept for robustness)
     for file in uploaded_files:
-        if not file.name.lower().endswith('.pdf'):
-            return f"Invalid file type. Please upload a PDF file, but '{file.name}' is not a PDF."
+        if not file.lower().endswith('.pdf'):
+            return f"Invalid file type. Please upload a PDF file, but '{os.path.basename(file)}' is not a PDF."
     
     system_prompt = """
     You are an expert academic assistant. Create a systematic review in HTML format using <h2>, <h3>, <p>, <ul>, and <table> tags. The Systematic Review must be in great details. Structure it using these steps:
@@ -65,12 +60,13 @@ def generate_review(api_key, uploaded_files, review_question, include_tables):
     By following these steps, you can ensure that your systematic review paper is well-written, well-organized, and provides valuable insights into your research question.
     """
 
-    texts = []
-    filenames = []
+    filenames = [os.path.basename(file) for file in uploaded_files]
+    texts = [extract_text_from_pdf(file) for file in uploaded_files]
 
-    for file in uploaded_files:
-        filenames.append(file.name)
-        texts.append(extract_text_from_pdf(file))
+    # Check for extraction errors
+    for i, text in enumerate(texts):
+        if text.startswith("Error extracting text"):
+            return text
 
     table_note = " Include relevant tables to compare methodologies, results, and limitations." if include_tables else ""
     user_prompt = (
@@ -81,7 +77,7 @@ def generate_review(api_key, uploaded_files, review_question, include_tables):
 
     try:
         response = openai.ChatCompletion.create(
-            model="gpt-4.1",
+            model="gpt-4",  # Updated from "gpt-4.1" to a valid model
             messages=[{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}],
             temperature=0.7,
             top_p=1,
