@@ -167,7 +167,7 @@ def generate_systematic_review(pdf_files, review_question, prisma_numbers, inclu
         
         Step 4: Define Inclusion and Exclusion Criteria
         Clearly articulate the criteria for including or excluding studies in your review. These criteria should be directly tied to your research question and may include: publication date range, study types, population characteristics, intervention specifications, outcome measures, and language restrictions.
- neared
+        
         Step 5: Evaluate Relevant Literature
         Conduct a comprehensive literature search using multiple databases (e.g., PubMed, Scopus, Web of Science, CINAHL) with clearly defined search terms and Boolean operators. Document your search strategy in detail to ensure reproducibility. Consider both published and unpublished (gray) literature to minimize publication bias.
         
@@ -189,7 +189,7 @@ def generate_systematic_review(pdf_files, review_question, prisma_numbers, inclu
         Step 11: Concluding Statements
         Provide clear, substantiated conclusions based on your review findings. Ensure conclusions are proportionate to the evidence presented and acknowledge uncertainty where appropriate. Offer specific recommendations for future research.
         
-        Step 12: References and Documentation Hawkins
+        Step 12: References and Documentation
         Include a comprehensive reference list following a specific citation style (APA, Vancouver, etc.). Provide links to source papers when available.
         
         Your response should be formatted in HTML (but avoid showing these tags ```html ```) but generate the content to look like a professional academic paper. Include proper section headers, abstracts, methodology sections, etc. Number all sections like an academic paper. Follow academic journal standards with double spacing, appropriate margins, and consistent formatting throughout.
@@ -455,7 +455,9 @@ def save_uploaded_files(files):
         if file is not None:
             # Create a temporary file
             with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp_file:
-                tmp_file.write(file.read())  # Changed from file to file.read()
+                # Read the content from the file path provided by Gradio
+                with open(file, "rb") as src_file:
+                    tmp_file.write(src_file.read())
                 saved_paths.append(tmp_file.name)
     
     return saved_paths
