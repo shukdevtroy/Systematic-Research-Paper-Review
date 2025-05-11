@@ -34,6 +34,16 @@ def generate_prisma_flow_chart(records_db, records_other, duplicates, excluded_s
     records_after_duplicates = records_db + records_other - duplicates
     
     # Create SVG content for PRISMA flow chart
+    meta_analysis_section = ''
+    if included_meta is not None:
+        meta_analysis_section = f'''
+        <line x1="400" y1="490" x2="400" y2="530" class="arrow" />
+        <rect x="250" y="530" width="300" height="60" class="box" />
+        <text x="400" y="550" class="box-title">Meta-Analysis</text>
+        <text x="400" y="575">Studies included in quantitative synthesis</text>
+        <text x="400" y="590">(n = {included_meta})</text>
+        '''
+    
     svg_content = f'''
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="700" height="700">
         <style>
@@ -120,13 +130,7 @@ def generate_prisma_flow_chart(records_db, records_other, duplicates, excluded_s
         <text x="400" y="490">(n = {included_studies})</text>
         
         <!-- Optional Meta-Analysis Box -->
-        {f'''
-        <line x1="400" y1="490" x2="400" y2="530" class="arrow" />
-        <rect x="250" y="530" width="300" height="60" class="box" />
-        <text x="400" y="550" class="box-title">Meta-Analysis</text>
-        <text x="400" y="575">Studies included in quantitative synthesis</text>
-        <text x="400" y="590">(n = {included_meta})</text>
-        ''' if included_meta is not None else ''}
+        {meta_analysis_section}
         
         <!-- PRISMA Title -->
         <text x="150" y="25" style="font-size: 18px; font-weight: bold; text-anchor: start;">PRISMA Flow Diagram</text>
@@ -163,7 +167,7 @@ def generate_systematic_review(pdf_files, review_question, prisma_numbers, inclu
         
         Step 4: Define Inclusion and Exclusion Criteria
         Clearly articulate the criteria for including or excluding studies in your review. These criteria should be directly tied to your research question and may include: publication date range, study types, population characteristics, intervention specifications, outcome measures, and language restrictions.
-        
+ neared
         Step 5: Evaluate Relevant Literature
         Conduct a comprehensive literature search using multiple databases (e.g., PubMed, Scopus, Web of Science, CINAHL) with clearly defined search terms and Boolean operators. Document your search strategy in detail to ensure reproducibility. Consider both published and unpublished (gray) literature to minimize publication bias.
         
@@ -185,11 +189,10 @@ def generate_systematic_review(pdf_files, review_question, prisma_numbers, inclu
         Step 11: Concluding Statements
         Provide clear, substantiated conclusions based on your review findings. Ensure conclusions are proportionate to the evidence presented and acknowledge uncertainty where appropriate. Offer specific recommendations for future research.
         
-        Step 12: References and Documentation
+        Step 12: References and Documentation Hawkins
         Include a comprehensive reference list following a specific citation style (APA, Vancouver, etc.). Provide links to source papers when available.
         
         Your response should be formatted in HTML (but avoid showing these tags ```html ```) but generate the content to look like a professional academic paper. Include proper section headers, abstracts, methodology sections, etc. Number all sections like an academic paper. Follow academic journal standards with double spacing, appropriate margins, and consistent formatting throughout.
-
         Make sure to include that you conducted a PRISMA flow diagram as part of the methodology section. Reference the PRISMA diagram in your methodology section and explain the numbers used in the diagram.
         """
         
@@ -452,7 +455,7 @@ def save_uploaded_files(files):
         if file is not None:
             # Create a temporary file
             with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp_file:
-                tmp_file.write(file)
+                tmp_file.write(file.read())  # Changed from file to file.read()
                 saved_paths.append(tmp_file.name)
     
     return saved_paths
@@ -658,7 +661,7 @@ with gr.Blocks(css=custom_css) as demo:
     with gr.Row(elem_classes="input-container"):
         with gr.Column():
             gr.Markdown("### Upload Research Papers")
-            pdf_files = gr.File(label="Upload PDF Research Papers", file_count="multiple", type="binary", elem_classes="file-upload")
+            pdf_files = gr.File(label="Upload PDF Research Papers", file_count="multiple", file_types=[".pdf"], elem_classes="file-upload")
             review_question = gr.Textbox(
                 label="Review Question or Topic", 
                 value="Please generate a systematic review of the following papers.",
@@ -681,7 +684,7 @@ with gr.Blocks(css=custom_css) as demo:
                 prisma_included_studies = gr.Textbox(label="Studies included in synthesis", value="15", placeholder="e.g., 15")
                 prisma_included_meta = gr.Textbox(label="Studies in meta-analysis (optional)", value="10", placeholder="e.g., 10")
                 
-            generate_button = gr.Button("Generate Systematic Review", elem_id="generate_button", size="large")
+            generate_button = gr.Button("Generate Systematic Review", elem_id="generate_button")
     
     # Download link container
     download_html_output = gr.HTML(label="Download Options")
@@ -775,4 +778,4 @@ with gr.Blocks(css=custom_css) as demo:
 
 # Launch the app
 if __name__ == "__main__":
-    demo.launch(share=True)
+    demo.launch()
