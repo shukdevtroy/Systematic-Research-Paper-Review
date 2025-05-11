@@ -33,15 +33,15 @@ def generate_prisma_flow_chart(records_db, records_other, duplicates, excluded_s
     
     records_after_duplicates = records_db + records_other - duplicates
     
-    # Create SVG content for PRISMA flow chart
+    # Create SVG content for PRISMA flow chart with centered layout and larger boxes
     meta_analysis_section = ''
     if included_meta is not None:
         meta_analysis_section = f'''
         <line x1="400" y1="490" x2="400" y2="530" class="arrow" />
-        <rect x="250" y="530" width="300" height="60" class="box" />
-        <text x="400" y="550" class="box-title">Meta-Analysis</text>
-        <text x="400" y="575">Studies included in quantitative synthesis</text>
-        <text x="400" y="590">(n = {included_meta})</text>
+        <rect x="250" y="530" width="300" height="80" class="box" />
+        <text x="400" y="570" class="box-title">Meta-Analysis</text>
+        <text x="400" y="595">Studies included in quantitative synthesis</text>
+        <text x="400" y="610">(n = {included_meta})</text>
         '''
     
     svg_content = f'''
@@ -74,66 +74,66 @@ def generate_prisma_flow_chart(records_db, records_other, duplicates, excluded_s
         </defs>
         
         <!-- Identification Section -->
-        <rect x="250" y="30" width="300" height="60" class="box" />
-        <text x="400" y="50" class="box-title">Identification</text>
-        <text x="400" y="75">Records identified through database searching</text>
-        <text x="400" y="90">(n = {records_db})</text>
+        <rect x="200" y="30" width="400" height="80" class="box" />
+        <text x="400" y="70" class="box-title">Identification</text>
+        <text x="400" y="95">Records identified through database searching</text>
+        <text x="400" y="110">(n = {records_db})</text>
         
-        <rect x="600" y="30" width="150" height="60" class="box" />
-        <text x="675" y="50" class="box-title">Additional</text>
-        <text x="675" y="75">Other sources</text>
-        <text x="675" y="90">(n = {records_other})</text>
+        <rect x="600" y="30" width="200" height="80" class="box" />
+        <text x="700" y="70" class="box-title">Additional</text>
+        <text x="700" y="95">Other sources</text>
+        <text x="700" y="110">(n = {records_other})</text>
         
         <!-- Arrows -->
-        <line x1="400" y1="90" x2="400" y2="130" class="arrow" />
-        <line x1="675" y1="90" x2="675" y2="110" class="arrow" />
-        <line x1="675" y1="110" x2="400" y2="110" class="arrow" />
+        <line x1="400" y1="110" x2="400" y2="150" class="arrow" />
+        <line x1="700" y1="110" x2="700" y2="130" class="arrow" />
+        <line x1="700" y1="130" x2="400" y2="130" class="arrow" />
         
         <!-- Screening Section -->
-        <rect x="250" y="130" width="300" height="60" class="box" />
-        <text x="400" y="150" class="box-title">Screening</text>
-        <text x="400" y="175">Records after duplicates removed</text>
-        <text x="400" y="190">(n = {records_after_duplicates})</text>
+        <rect x="200" y="150" width="400" height="80" class="box" />
+        <text x="400" y="190" class="box-title">Screening</text>
+        <text x="400" y="215">Records after duplicates removed</text>
+        <text x="400" y="230">(n = {records_after_duplicates})</text>
         
-        <line x1="400" y1="190" x2="400" y2="230" class="arrow" />
+        <line x1="400" y1="230" x2="400" y2="270" class="arrow" />
         
-        <rect x="250" y="230" width="300" height="60" class="box" />
-        <text x="400" y="250" class="box-title">Title/Abstract Screening</text>
-        <text x="400" y="275">Records screened</text>
-        <text x="400" y="290">(n = {records_after_duplicates})</text>
+        <rect x="200" y="270" width="400" height="80" class="box" />
+        <text x="400" y="310" class="box-title">Title/Abstract Screening</text>
+        <text x="400" y="335">Records screened</text>
+        <text x="400" y="350">(n = {records_after_duplicates})</text>
         
-        <rect x="600" y="230" width="150" height="60" class="box" />
-        <text x="675" y="255">Records excluded</text>
-        <text x="675" y="275">(n = {excluded_screening})</text>
+        <rect x="600" y="270" width="200" height="80" class="box" />
+        <text x="700" y="310">Records excluded</text>
+        <text x="700" y="325">(n = {excluded_screening})</text>
         
-        <line x1="400" y1="290" x2="400" y2="330" class="arrow" />
-        <line x1="550" y1="260" x2="600" y2="260" class="arrow" />
+        <line x1="400" y1="350" x2="400" y2="390" class="arrow" />
+        <line x1="500" y1="310" x2="600" y2="310" class="arrow" />
         
         <!-- Eligibility Section -->
-        <rect x="250" y="330" width="300" height="60" class="box" />
-        <text x="400" y="350" class="box-title">Eligibility</text>
-        <text x="400" y="375">Full-text articles assessed for eligibility</text>
-        <text x="400" y="390">(n = {fulltext_assessed})</text>
+        <rect x="200" y="390" width="400" height="80" class="box" />
+        <text x="400" y="430" class="box-title">Eligibility</text>
+        <text x="400" y="455">Full-text articles assessed for eligibility</text>
+        <text x="400" y="470">(n = {fulltext_assessed})</text>
         
-        <rect x="600" y="330" width="150" height="60" class="box" />
-        <text x="675" y="350">Full-text articles</text>
-        <text x="675" y="370">excluded, with reasons</text>
-        <text x="675" y="390">(n = {excluded_fulltext})</text>
+        <rect x="600" y="390" width="200" height="80" class="box" />
+        <text x="700" y="430">Full-text articles</text>
+        <text x="700" y="445">excluded, with reasons</text>
+        <text x="700" y="460">(n = {excluded_fulltext})</text>
         
-        <line x1="400" y1="390" x2="400" y2="430" class="arrow" />
-        <line x1="550" y1="360" x2="600" y2="360" class="arrow" />
+        <line x1="400" y1="470" x2="400" y2="510" class="arrow" />
+        <line x1="500" y1="430" x2="600" y2="430" class="arrow" />
         
         <!-- Included Section -->
-        <rect x="250" y="430" width="300" height="60" class="box" />
-        <text x="400" y="450" class="box-title">Included</text>
-        <text x="400" y="475">Studies included in qualitative synthesis</text>
-        <text x="400" y="490">(n = {included_studies})</text>
+        <rect x="200" y="510" width="400" height="80" class="box" />
+        <text x="400" y="550" class="box-title">Included</text>
+        <text x="400" y="575">Studies included in qualitative synthesis</text>
+        <text x="400" y="590">(n = {included_studies})</text>
         
         <!-- Optional Meta-Analysis Box -->
         {meta_analysis_section}
         
         <!-- PRISMA Title -->
-        <text x="150" y="25" style="font-size: 18px; font-weight: bold; text-anchor: start;">PRISMA Flow Diagram</text>
+        <text x="400" y="10" style="font-size: 18px; font-weight: bold; text-anchor: middle;">PRISMA Flow Diagram</text>
     </svg>
     '''
     
