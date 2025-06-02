@@ -1,0 +1,5 @@
+openai==0.28
+PyMuPDF
+pdfkit
+wkhtmltopdf
+pycryptodome
