@@ -320,6 +320,7 @@ custom_css = """
         text-align: center;
         padding-bottom: 10px;
         border-bottom: 2px solid #4a00e0;
+        background: linear-gradient(to right, #00ff94, #00b4db); 
     }
     
     /* Primary Button */
@@ -428,6 +429,10 @@ custom_css = """
             padding: 10px;
         }
     }
+    #neuroscope-accordion {
+        background: linear-gradient(to right, #00ff94, #00b4db); 
+        border-radius: 8px;
+    }
 </style>
 """
 
@@ -435,7 +440,7 @@ custom_css = """
 with gr.Blocks(css=custom_css) as demo:
     gr.Markdown("# Systematic Review Generator for Research Papers")
     
-    with gr.Accordion("How to Use This App", open=False):
+    with gr.Accordion("How to Use This App", open=False, elem_id="neuroscope-accordion"):
         gr.Markdown(""" 
         ### Getting Started:
         1. Enter your OpenAI API key in the field below and click "Set API Key"
