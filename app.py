@@ -344,7 +344,7 @@ custom_css = """
         background: linear-gradient(135deg, #68d391 0%, #48bb78 100%);
         color: white;
         font-weight: bold;
-        margin-top: 27px;
+        margin-top: 56px;
         padding: 10px 20px;
         border-radius: 5px;
         transition: all 0.3s ease;
