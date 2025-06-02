@@ -318,7 +318,8 @@ custom_css = """
         color: #333;
         margin-bottom: 20px;
         text-align: center;
-        padding-bottom: 10px;
+        padding-bottom: 20px;
+        padding-top: 20px;
         border-bottom: 2px solid #4a00e0;
         background: linear-gradient(to right, #00ff94, #00b4db); 
     }
